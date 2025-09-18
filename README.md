@@ -91,37 +91,6 @@ A modern Android app built with Kotlin, Jetpack Compose, Hilt (DI), Room (local 
 ## Short Description
 Smart Expense Tracker helps you log daily expenses, view per-day lists with filters and sorting, and generate visual reports (donut + bar charts). Built with Compose and Clean Architecture.
 
-## Detailed Description
-- Clean MVVM with domain use cases and repository abstractions
-- Hilt for dependency injection
-- Room for local persistence with reactive `Flow`
-- Jetpack Compose UI with Material 3
-- Navigation Compose with bottom tabs and animated transitions
-- Coroutines & StateFlow for state management
-- MPAndroidChart used via `AndroidView` for charts
-- Share utility to export the Reports screen as a PDF to third‑party apps
-
-## Key Features (with references)
-- Expense entry
-  - Screen: `ui/expense/ExpenseEntryScreen.kt`
-  - ViewModel: `ui/expense/ExpenseEntryViewModel.kt` (validates and saves; exposes live "Total Spent Today")
-  - Use case: `domain/usecase/AddExpenseUseCase.kt`
-- Expense list (per date)
-  - Screen: `ui/expense/ExpenseListScreen.kt` (date picker, sort by time/category)
-  - ViewModel: `ui/expense/ExpenseListViewModel.kt`
-  - Use case: `domain/usecase/GetExpensesForDateUseCase.kt`
-- Reports
-  - Screen: `ui/report/ExpenseReportScreen.kt` (donut pie of categories + bar chart over time; PDF share)
-  - ViewModel: `ui/report/ExpenseReportViewModel.kt` (loads last 7 days on init)
-  - Use case: `domain/usecase/GenerateReportUseCase.kt`
-- Data layer
-  - Room: `data/local/AppDatabase.kt`, `data/local/ExpenseDao.kt`, `data/local/ExpenseEntity.kt`
-  - Repository: `data/repository/ExpenseRepositoryImpl.kt`
-  - Mappers: `data/mapper/ExpenseMapper.kt`
-- DI modules
-  - `di/AppModule.kt`, `di/NetworkModule.kt`
-- Sharing
-  - `utils/ShareUtils.kt` + `res/xml/file_paths.xml` + FileProvider in manifest
 
 ## Module & Package Structure
 ```
@@ -142,35 +111,20 @@ app/src/main/java/com/.../
   utils/ (ShareUtils)
 ```
 
-## Build & Run
-- Requirements: Android Studio Giraffe+ (AGP 8.11+), JDK 17, Kotlin 2.0+
-- Clone and open in Android Studio
-- Sync Gradle, then run the `app` configuration on a device/emulator (minSdk 24)
 
-## Testing
-- Unit tests ready via JUnit, Truth, MockK, Turbine
-- Room/Coroutine test dependencies are included; add your tests under `app/src/test` and `app/src/androidTest`
+## Ai Logs
+Used Gemini for Arch:
+- [ ] System design this in android using clean mvvm, ideally it should contain 3 screens, respective viewmodels, usecases and repository with network and local, use hilt for dependency injection (along with the given project details)
+- [ ] draw uml diagram and data flow diagrams for above architecture with text in pictorial format
+- [ ] complete chat -> https://g.co/gemini/share/9639030b86a1
 
-## Notable UI Behaviors
-- Entry screen
-  - Large amount field, description, category & payment dropdowns, date picker
-  - Live header: "Total Spent Today" updates as you add expenses
-  - After save: form clears and a short toast is shown
-- List screen
-  - Top app bar with date picker action
-  - Sort menu: sort by time or category for the chosen date
-  - FAB navigates to entry screen
-- Reports screen
-  - Period selector (prev/next month placeholders)
-  - Donut chart by category, bar chart over time
-  - Share icon exports the entire screen to PDF and opens system share sheet
-
-## Comments on Functionality
-- Room is used as the single source of truth; UI observes Flows from DAOs through repository/use cases
-- Hilt provides singletons for DB, DAO, Retrofit and binds repository implementation
-- MPAndroidChart is embedded using `AndroidView` for charts where Compose-native is insufficient
-- Sharing uses a `FileProvider` with URIs to comply with scoped storage
-- All date conversions use `LocalDate` and device timezone to ensure correct epoch-day grouping
-
-## License
-This project is provided as-is for demonstration/assessment purposes.
+Used Cursur agent coding
+- [ ] Create the respective classes in this project use clean mvvm, and hilt for dependency injection also add respective libraries for testing, coroutine testing room and hilt(along with above uml diagrams for class structuring and functionalities)
+- [ ] add horizontal sliding when switing between the tabs
+- [ ] (Gave complete ui description and generated image from gemini to cursor for each screen( logs are attached to drive link(complete logs)))
+- [ ] I had to retry for chart library finally this  worked “use androidmpChart library for displaying charts”
+- [ ] add a donut chart next, I can add MPAndroidChart’s PieChart and wire it to totalsByCategory with a legend and percentages.
+- [ ] create a share utily class in different package and  add a function to share a file to third party apps through intent
+- [ ] on clicking on share icon in export screen save the whole screen as a pdf and trigger the share function in share utils
+- [ ] create readme with a short description and complete description along with the shared data flow and uml diagrams on top also  add comments for each functionality
+complete chat is present in file  [cursor_implement_clean_mvvm_with_hilt_a.md](cursor_implement_clean_mvvm_with_hilt_a.md)
