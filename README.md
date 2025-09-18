@@ -128,3 +128,12 @@ Used Cursur agent coding
 - [ ] on clicking on share icon in export screen save the whole screen as a pdf and trigger the share function in share utils
 - [ ] create readme with a short description and complete description along with the shared data flow and uml diagrams on top also  add comments for each functionality
 complete chat is present in file  [cursor_implement_clean_mvvm_with_hilt_a.md](cursor_implement_clean_mvvm_with_hilt_a.md)
+
+## download Link
+https://drive.google.com/file/d/1aBxd8eTpGXmb8HAnbrEmiutHkNZueZsh/view?usp=drive_link
+
+## Check list
+All features are implemented except animation when adding an expense
+
+## Screen Shots!
+[Screenshot_20250918_193137.png](Screenshot_20250918_193137.png)![Screenshot_20250918_193222.png](Screenshot_20250918_193222.png)![Screenshot_20250918_193229.png](Screenshot_20250918_193229.png)
